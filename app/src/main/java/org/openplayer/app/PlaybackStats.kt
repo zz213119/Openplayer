@@ -35,7 +35,7 @@ object PlaybackStats {
     fun format(p: Map<String, String?>): String {
         fun v(name: String) = p[name]?.takeIf { it.isNotBlank() } ?: "?"
         val hw = p["hwdec-current"]?.takeIf { it.isNotBlank() }
-        val decoding = if (hw == null || hw == "no") "yazılım" else "donanım: $hw"
+        val decoding = if (hw == null || hw == "no") "软件" else "硬件: $hw"
         val pixel = listOfNotNull(
             p["video-dec-params/pixelformat"]?.takeIf { it.isNotBlank() },
             p["video-params/hw-pixelformat"]?.takeIf { it.isNotBlank() },
@@ -43,15 +43,15 @@ object PlaybackStats {
         ).distinct().joinToString(" / ").ifBlank { "?" }
         return buildString {
             append("Motor: ").append(v("mpv-version")).append(" · FFmpeg ").append(v("ffmpeg-version")).append('\n')
-            append("Dosya biçimi: ").append(v("file-format")).append('\n')
-            append("Video: ").append(v("video-format")).append(' ')
+            append("文件格式: ").append(v("file-format")).append('\n')
+            append("视频: ").append(v("video-format")).append(' ')
                 .append(v("video-params/w")).append('x').append(v("video-params/h"))
                 .append(" · ").append(pixel).append('\n')
-            append("Çözücü: ").append(decoding).append(" (istenen: ").append(v("hwdec")).append(")\n")
-            append("Çıkış: ").append(v("current-vo")).append(" · ses: ").append(v("current-ao")).append('\n')
-            append("Kare hızı: dosya ").append(v("container-fps")).append(" · ölçülen ").append(v("estimated-vf-fps")).append('\n')
-            append("Atlanan kare: çözücü ").append(v("decoder-frame-drop-count"))
-                .append(" · çıkış ").append(v("frame-drop-count")).append('\n')
+            append("解码器: ").append(decoding).append(" (请求: ").append(v("hwdec")).append(")\n")
+            append("输出: ").append(v("current-vo")).append(" · 音频: ").append(v("current-ao")).append('\n')
+            append("帧率: 文件 ").append(v("container-fps")).append(" · 实测 ").append(v("estimated-vf-fps")).append('\n')
+            append("丢帧: 解码器 ").append(v("decoder-frame-drop-count"))
+                .append(" · 输出 ").append(v("frame-drop-count")).append('\n')
         }
     }
 }

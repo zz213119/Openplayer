@@ -76,7 +76,7 @@ class MpvEngineTest {
                 "estimated-vf-fps" to "23.976", "decoder-frame-drop-count" to "2", "frame-drop-count" to "5",
             )
         )
-        for (part in listOf("mpv v0.41.0", "mkv", "donanım: mediacodec", "hevc 3840x1600", "yuv420p10", "23.976", "çözücü 2", "çıkış 5")) {
+        for (part in listOf("mpv v0.41.0", "mkv", "硬件: mediacodec", "hevc 3840x1600", "yuv420p10", "23.976", "解码器 2", "输出 5")) {
             assertTrue("eksik: $part\n$r", part in r)
         }
     }
@@ -84,7 +84,7 @@ class MpvEngineTest {
     @Test
     fun reportSurvivesMissingValues() {
         val r = PlaybackStats.format(emptyMap())
-        assertTrue("yazılım" in r)
+        assertTrue("软件" in r)
         assertTrue("?" in r)
     }
 }

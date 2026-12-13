@@ -19,8 +19,8 @@ import java.util.concurrent.atomic.AtomicInteger
 
 enum class TrProvider(val id: String, val label: String) {
     MYMEMORY("mymemory", Tx.s(R.string.subtitletr_001)),
-    LIBRE("libre", "LibreTranslate uyumlu adres"),
-    OPENAI("openai", "Yapay zekâ (OpenAI uyumlu adres)");
+    LIBRE("libre", "LibreTranslate 兼容地址"),
+    OPENAI("openai", "AI（OpenAI 兼容地址）");
 
     companion object {
         fun byId(id: String): TrProvider = entries.firstOrNull { it.id == id } ?: MYMEMORY
@@ -37,28 +37,28 @@ object TrLangs {
         Lang("tr", Tx.s(R.string.subtitletr_002), "Turkish"),
         Lang("en", Tx.s(R.string.subtitletr_003), "English"),
         Lang("es", Tx.s(R.string.subtitletr_004), "Spanish"),
-        Lang("de", "Almanca", "German"),
+        Lang("de", "德语", "German"),
         Lang("fr", Tx.s(R.string.subtitletr_005), "French"),
         Lang("it", Tx.s(R.string.subtitletr_006), "Italian"),
-        Lang("pt", "Portekizce", "Portuguese"),
+        Lang("pt", "葡萄牙语", "Portuguese"),
         Lang("ru", Tx.s(R.string.subtitletr_007), "Russian"),
         Lang("ar", Tx.s(R.string.subtitletr_008), "Arabic"),
         Lang("fa", Tx.s(R.string.subtitletr_009), "Persian"),
-        Lang("ja", "Japonca", "Japanese"),
-        Lang("ko", "Korece", "Korean"),
+        Lang("ja", "日语", "Japanese"),
+        Lang("ko", "韩语", "Korean"),
         Lang("zh", Tx.s(R.string.subtitletr_010), "Chinese"),
         Lang("nl", Tx.s(R.string.subtitletr_011), "Dutch"),
         Lang("pl", Tx.s(R.string.subtitletr_012), "Polish"),
-        Lang("uk", "Ukraynaca", "Ukrainian"),
-        Lang("el", "Yunanca", "Greek"),
-        Lang("bg", "Bulgarca", "Bulgarian"),
-        Lang("ro", "Romence", "Romanian"),
-        Lang("hu", "Macarca", "Hungarian"),
+        Lang("uk", "乌克兰语", "Ukrainian"),
+        Lang("el", "希腊语", "Greek"),
+        Lang("bg", "保加利亚语", "Bulgarian"),
+        Lang("ro", "罗马尼亚语", "Romanian"),
+        Lang("hu", "匈牙利语", "Hungarian"),
         Lang("cs", Tx.s(R.string.subtitletr_013), "Czech"),
         Lang("sv", Tx.s(R.string.subtitletr_014), "Swedish"),
         Lang("hi", Tx.s(R.string.subtitletr_015), "Hindi"),
-        Lang("id", "Endonezce", "Indonesian"),
-        Lang("az", "Azerice", "Azerbaijani"),
+        Lang("id", "印尼语", "Indonesian"),
+        Lang("az", "阿塞拜疆语", "Azerbaijani"),
     )
 
     fun byCode(code: String): Lang? = all.firstOrNull { it.code == code }
@@ -290,7 +290,7 @@ class SubtitleTranslator(
                 val hinted = r.retryAfterSec ?: retryDelayFromBody(r.body)
                 val waitSec = (hinted ?: (2 shl minOf(attempt, 5))).coerceIn(1, 120)
                 if (r.code == 429 && cfg.provider == TrProvider.OPENAI) gapMs = minOf(gapMs * 2, 15_000L)
-                addLog("bekleniyor: ${waitSec} sn (deneme ${attempt + 1}/$MAX_RETRIES)")
+                addLog("等待 ${waitSec} 秒（第 ${attempt + 1}/$MAX_RETRIES 次重试）")
                 waitCancellable(waitSec * 1000L, cancelled)
                 attempt++
                 continue

@@ -46,7 +46,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@null"
-        android:contentDescription="Önceki"
+        android:contentDescription="上一首"
         android:padding="8dp"
         android:src="@drawable/ic_prev" />
 
@@ -55,7 +55,7 @@
         android:layout_width="44dp"
         android:layout_height="44dp"
         android:background="@null"
-        android:contentDescription="Oynat/Duraklat"
+        android:contentDescription="播放/暂停"
         android:padding="8dp"
         android:src="@drawable/ic_play" />
 
@@ -64,7 +64,7 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:background="@null"
-        android:contentDescription="Sonraki"
+        android:contentDescription="下一首"
         android:padding="8dp"
         android:src="@drawable/ic_next" />
 </LinearLayout>

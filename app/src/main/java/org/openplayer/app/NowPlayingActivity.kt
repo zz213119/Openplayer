@@ -477,7 +477,7 @@ class NowPlayingActivity : AppCompatActivity() {
     }
 
     private fun showSleep() {
-        val options = listOf(Tx.s(R.string.audiofx_004), Tx.s(R.string.nowplaying_007), "15 dakika", "30 dakika", "45 dakika", "60 dakika", "90 dakika")
+        val options = listOf(Tx.s(R.string.audiofx_004), Tx.s(R.string.nowplaying_007), "15 分钟", "30 分钟", "45 分钟", "60 分钟", "90 分钟")
         val minutes = listOf(0, -1, 15, 30, 45, 60, 90)
         showChoice(Tx.s(R.string.nowplaying_004), options, -1) {
             when (minutes[it]) {

@@ -51,7 +51,7 @@ object MediaOps {
         if (endUs <= startUs) return Result(false, Tx.s(R.string.mediaops_002))
         val out = newItem(
             context, MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY),
-            baseName(title) + " (kesit).mp4", "video/mp4", "Movies/OpenPlayer"
+            baseName(title) + " (片段).mp4", "video/mp4", "Movies/OpenPlayer"
         ) ?: return Result(false, Tx.s(R.string.mediaops_003))
         val ex = MediaExtractor()
         var muxer: MediaMuxer? = null
@@ -238,7 +238,7 @@ object MediaOps {
             return Result(true, Tx.s(R.string.mediaops_027))
         } catch (e: Exception) {
             out?.let { discard(context, it) }
-            return Result(false, Tx.s(R.string.mediaops_010, e.message ?: "bilinmeyen hata"))
+            return Result(false, Tx.s(R.string.mediaops_010, e.message ?: "未知错误"))
         } finally {
             runCatching { if (started) muxer?.stop() }
             runCatching { muxer?.release() }

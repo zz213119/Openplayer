@@ -222,11 +222,11 @@ class PlayerMenus(private val a: PlayerActivity) {
                 s.graphicEqBands = gains
                 AudioEq.update(s)
             })
-            val fLab = a.label("   Frekans: ${freqLabel(freqs[i])}", 11f)
+            val fLab = a.label("   频率: ${freqLabel(freqs[i])}", 11f)
             val fBar = a.seekBar(0, 1000, freqToBar(freqs[i])) { bar ->
                 val hz = barToFreq(bar)
                 freqs[i] = hz
-                fLab.text = "   Frekans: ${freqLabel(hz)}"
+                fLab.text = "   频率: ${freqLabel(hz)}"
                 gLab.text = "${freqLabel(hz)}:  ${fmtDb(gains[i])}"
                 s.graphicEqFreqs = freqs
                 AudioEq.update(s)
@@ -615,7 +615,7 @@ class PlayerMenus(private val a: PlayerActivity) {
         ) {
             PanelBuilder(a)
                 .setTitle(Tx.s(R.string.playermenu_047))
-                .setMessage(Tx.s(R.string.playermenu_048, cfg.provider.label, if (cfg.provider == TrProvider.OPENAI) " ve model" else "") +
+                .setMessage(Tx.s(R.string.playermenu_048, cfg.provider.label, if (cfg.provider == TrProvider.OPENAI) " 和模型" else "") +
                     Tx.s(R.string.playermenu_049))
                 .setPositiveButton(Tx.s(R.string.mainactivi_032)) { _, _ -> a.openSettings("TRANSLATE") }
                 .setNegativeButton(Tx.s(R.string.fileops_004), null)
@@ -846,7 +846,7 @@ class PlayerMenus(private val a: PlayerActivity) {
     }
 
     fun showSleepTimer() {
-        val options = listOf(Tx.s(R.string.audiofx_004), "15 dakika", "30 dakika", "45 dakika", "60 dakika", "90 dakika", "120 dakika", Tx.s(R.string.playermenu_139), Tx.s(R.string.playermenu_082))
+        val options = listOf(Tx.s(R.string.audiofx_004), "15 分钟", "30 分钟", "45 分钟", "60 分钟", "90 分钟", "120 分钟", Tx.s(R.string.playermenu_139), Tx.s(R.string.playermenu_082))
         a.showChoice(Tx.s(R.string.nowplaying_004), options, -1) { i ->
             when (i) {
                 0 -> a.setSleepTimer(0, false)
@@ -901,7 +901,7 @@ class PlayerMenus(private val a: PlayerActivity) {
     }
 
     fun showStreamDialog() {
-        a.showInput(Tx.s(R.string.mainactivi_034), "http://, https:// veya rtsp:// adresi") { url -> a.openStream(url) }
+        a.showInput(Tx.s(R.string.mainactivi_034), "http://, https:// 或 rtsp:// 地址") { url -> a.openStream(url) }
     }
 
     fun showPlaylist() {
@@ -1005,8 +1005,8 @@ class PlayerMenus(private val a: PlayerActivity) {
         fun add(label: String, act: () -> Unit) { labels += label; acts += act }
         val stereoNames = listOf(Tx.s(R.string.playermenu_106), Tx.s(R.string.playermenu_105), Tx.s(R.string.playermenu_144))
         if (cur == VrMode.NONE) {
-            add("360° olarak oynat") { pickVrLens(VrLens.SPHERE360, 0) }
-            add("180° olarak oynat") { pickVrLens(VrLens.SPHERE180, 0) }
+            add("以 360° 播放") { pickVrLens(VrLens.SPHERE360, 0) }
+            add("以 180° 播放") { pickVrLens(VrLens.SPHERE180, 0) }
             add(Tx.s(R.string.playermenu_107)) { pickVrLens(VrLens.FISHEYE, 0) }
             add(Tx.s(R.string.playermenu_145)) { pickVrLens(VrLens.NORMAL, 0) }
         } else {
@@ -1101,7 +1101,7 @@ class PlayerMenus(private val a: PlayerActivity) {
             setOnCheckedChangeListener { _, on -> a.settings.showRemainingTime = on }
         }
         val vrRow = TextView(a).apply {
-            text = if (a.vr == VrMode.NONE) "360 olarak oynat" else Tx.s(R.string.playermenu_128)
+            text = if (a.vr == VrMode.NONE) "以 360° 播放" else Tx.s(R.string.playermenu_128)
             setTextColor(0xCCFFFFFF.toInt())
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
             setShadowLayer(a.dp(4).toFloat(), 0f, 0f, Color.BLACK)

@@ -161,7 +161,7 @@ class FolderAdapter(
             (holder.icon.layoutParams as FrameLayout.LayoutParams).gravity = Gravity.START or Gravity.BOTTOM
         }
         holder.name.text = item.name
-        holder.count.text = "${item.videoCount} video" + if (item.hidden) " · gizli" else ""
+        holder.count.text = "${item.videoCount} 个视频" + if (item.hidden) " · 已隐藏" else ""
         holder.badge.visibility = if (item.newCount > 0) View.VISIBLE else View.GONE
         holder.badge.text = if (item.newCount > 99) "99+" else item.newCount.toString()
         holder.icon.alpha = if (item.hidden) 0.5f else 1f

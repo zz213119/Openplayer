@@ -259,7 +259,7 @@ class FileOps(private val a: AppCompatActivity) {
             a.runOnUiThread {
                 dialog.dismiss()
                 scan(newPaths + oldPaths) {
-                    toast(if (fail == 0) "$ok dosya ${if (move) "taşındı" else "kopyalandı"}" else Tx.s(R.string.fileops_017, ok, fail))
+                    toast(if (fail == 0) "已${if (move) "移动" else "复制"} $ok 个文件" else Tx.s(R.string.fileops_017, ok, fail))
                     onDone()
                 }
             }

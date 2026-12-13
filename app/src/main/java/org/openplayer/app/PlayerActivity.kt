@@ -2141,7 +2141,7 @@ class PlayerActivity : AppCompatActivity() {
                 }
                 showHud(when (player.repeatMode) {
                     RepeatMode.ALL -> Tx.s(R.string.playeracti_040)
-                    RepeatMode.ONE -> "Bu videoyu tekrarla"
+                    RepeatMode.ONE -> "单曲循环此视频"
                     else -> Tx.s(R.string.playeracti_041)
                 })
                 hideHudSoon()
@@ -2200,7 +2200,7 @@ class PlayerActivity : AppCompatActivity() {
             minutes > 0 -> {
                 sleepDeadline = System.currentTimeMillis() + minutes * 60_000L
                 handler.postDelayed(sleepRunnable, minutes * 60_000L)
-                toast("$minutes dakika sonra durdurulacak")
+                toast("将在 $minutes 分钟后停止")
             }
             else -> toast(Tx.s(R.string.playeracti_047))
         }
@@ -2236,9 +2236,9 @@ class PlayerActivity : AppCompatActivity() {
         val seek = settings.pipSeekButtons
         val playing = player.isPlaying
         return listOf(
-            action(1, if (seek) R.drawable.ic_replay10 else R.drawable.ic_prev, if (seek) "10 sn geri" else Tx.s(R.string.playeracti_048)),
+            action(1, if (seek) R.drawable.ic_replay10 else R.drawable.ic_prev, if (seek) "后退 10 秒" else Tx.s(R.string.playeracti_048)),
             action(2, if (playing) R.drawable.ic_pause else R.drawable.ic_play, if (playing) Tx.s(R.string.playeracti_066) else Tx.s(R.string.playeracti_065)),
-            action(3, if (seek) R.drawable.ic_forward10 else R.drawable.ic_next, if (seek) "10 sn ileri" else Tx.s(R.string.playeracti_067)),
+            action(3, if (seek) R.drawable.ic_forward10 else R.drawable.ic_next, if (seek) "前进 10 秒" else Tx.s(R.string.playeracti_067)),
         )
     }
 

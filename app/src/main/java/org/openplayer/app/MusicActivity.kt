@@ -578,9 +578,9 @@ class MusicActivity : AppCompatActivity() {
                 entry(Tab.ALBUMS, R.drawable.ic_album, 0xFF6050C0.toInt(), Tx.s(R.string.musicactiv_023, MusicRepository.albums(all).size))
                 entry(Tab.ARTISTS, R.drawable.ic_mic, 0xFF5A5599.toInt(), Tx.s(R.string.musicactiv_024, MusicRepository.artists(all).size))
                 entry(Tab.ALBUM_ARTISTS, R.drawable.ic_mic, 0xFF6A5FA8.toInt(), Tx.s(R.string.musicactiv_025, MusicRepository.albumArtists(all).size))
-                entry(Tab.GENRES, R.drawable.ic_headphones, 0xFF7A4A8C.toInt(), "${MusicRepository.genres(all).size} tarz")
+                entry(Tab.GENRES, R.drawable.ic_headphones, 0xFF7A4A8C.toInt(), "${MusicRepository.genres(all).size} 个流派")
                 entry(Tab.YEARS, R.drawable.ic_calendar, 0xFF3F8FA0.toInt(), Tx.s(R.string.musicactiv_026, MusicRepository.years(all).size))
-                entry(Tab.COMPOSERS, R.drawable.ic_person, 0xFF2F7D4F.toInt(), "${MusicRepository.composers(all).size} besteci")
+                entry(Tab.COMPOSERS, R.drawable.ic_person, 0xFF2F7D4F.toInt(), "${MusicRepository.composers(all).size} 位作曲家")
                 rows += Row(Tx.s(R.string.musicactiv_027), Tx.s(R.string.musicactiv_071), null, icon = R.drawable.ic_list, iconBg = 0xFF8A4B3F.toInt()) {
                     startActivity(Intent(this, PlaylistActivity::class.java).putExtra(PlaylistActivity.EXTRA_KIND, PlaylistStore.MUSIC))
                 }

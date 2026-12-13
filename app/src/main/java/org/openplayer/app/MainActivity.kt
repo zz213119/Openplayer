@@ -603,7 +603,7 @@ class MainActivity : AppCompatActivity() {
         if (settings.exitButton) menu.menu.add(0, 9, 7, Tx.s(R.string.mainactivi_033))
         menu.setOnMenuItemClickListener { item ->
             when (item.itemId) {
-                1 -> showInput(Tx.s(R.string.mainactivi_034), "http://, https:// veya rtsp:// adresi") { url ->
+                1 -> showInput(Tx.s(R.string.mainactivi_034), "http://, https:// 或 rtsp:// 地址") { url ->
                     val uri = Uri.parse(url.trim())
                     if (uri.scheme.isNullOrEmpty()) {
                         Toast.makeText(this, Tx.s(R.string.mainactivi_035), Toast.LENGTH_SHORT).show()
@@ -952,10 +952,10 @@ class MainActivity : AppCompatActivity() {
         val videos = targetVideos()
         if (videos.isEmpty()) return
         val trash = Build.VERSION.SDK_INT >= 30 && settings.useTrash
-        val what = if (folderMode()) Tx.s(R.string.mainactivi_066, selFolders.size, videos.size) else "${videos.size} video"
+        val what = if (folderMode()) Tx.s(R.string.mainactivi_066, selFolders.size, videos.size) else "${videos.size} 个视频"
         PanelBuilder(this)
             .setTitle(Tx.s(R.string.mainactivi_079))
-            .setMessage("$what ${if (trash) "çöp kutusuna taşınacak (30 gün içinde geri alınabilir)." else "kalıcı olarak silinecek."}")
+            .setMessage("$what ${if (trash) "将移到回收站（30 天内可恢复）。" else "将被永久删除。"}")
             .setPositiveButton(Tx.s(R.string.mainactivi_007)) { _, _ ->
                 val subs = if (!trash && settings.deleteSubtitlesToo) videos.flatMap { SubtitleFiles.exactSidecarsForPath(it.path) } else emptyList()
                 fileOps.delete(videos.map { it.uri }) {

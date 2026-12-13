@@ -99,7 +99,7 @@ object NetworkPlayback {
         val server = stored.copy(port = if (uri.port > 0) uri.port else stored.port)
         val path = uri.path
         return StreamSourceFactory {
-            FtpStreamSource.open(path ?: throw IOException("FTP adresinde dosya yolu yok")) { NetworkBrowser.connectFtp(server) }
+            FtpStreamSource.open(path ?: throw IOException("FTP 地址中没有文件路径")) { NetworkBrowser.connectFtp(server) }
         }
     }
 
@@ -188,7 +188,7 @@ internal abstract class SequentialStreamSource : StreamSource {
         }
         if (closed.get()) {
             releaseTransfer()
-            throw IOException("Kaynak kapatıldı")
+            throw IOException("数据源已关闭")
         }
         val read = current.read(buffer, bufferOffset, length)
         if (read > 0) position += read

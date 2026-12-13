@@ -4,14 +4,14 @@ import android.content.Context
 import android.content.SharedPreferences
 
 enum class DecoderMode(val label: String, val short: String) {
-    HW(Tx.s(R.string.settings_001), "DONANIM"),
-    HW_PLUS(Tx.s(R.string.settings_002), "DONANIM+"),
-    SW(Tx.s(R.string.settings_003), "YAZILIM"),
+    HW(Tx.s(R.string.settings_001), "硬解"),
+    HW_PLUS(Tx.s(R.string.settings_002), "硬解+"),
+    SW(Tx.s(R.string.settings_003), "软解"),
 }
 
 enum class SortOrder(val label: String) {
-    NAME_ASC("Ad (A-Z)"),
-    NAME_DESC("Ad (Z-A)"),
+    NAME_ASC("名称 (A-Z)"),
+    NAME_DESC("名称 (Z-A)"),
     DATE_DESC(Tx.s(R.string.settings_030)),
     DATE_ASC(Tx.s(R.string.settings_031)),
     SIZE_DESC(Tx.s(R.string.settings_004)),
@@ -73,7 +73,7 @@ enum class OsdInfo(val label: String) {
 }
 
 enum class StereoMode(val label: String) {
-    STEREO("Stereo"),
+    STEREO("立体声"),
     MONO(Tx.s(R.string.settings_021)),
     REVERSE(Tx.s(R.string.settings_022)),
 }
@@ -82,7 +82,7 @@ enum class UiMode(val label: String, val scale: Float) {
     AUTO(Tx.s(R.string.settings_023), 1f),
     PHONE(Tx.s(R.string.settings_038), 1f),
     BIG_PHONE(Tx.s(R.string.settings_024), 1.12f),
-    TABLET("Tablet", 1.25f),
+    TABLET("平板", 1.25f),
     WIDE(Tx.s(R.string.settings_025), 1.4f),
 }
 
@@ -93,7 +93,7 @@ enum class Shortcut(val id: String, val label: String, val icon: Int, val glyph:
     NIGHT("night", Tx.s(R.string.settings_042), R.drawable.ic_night),
     SHUFFLE("shuffle", Tx.s(R.string.musicactiv_020), R.drawable.ic_shuffle),
     SLEEP("sleep", Tx.s(R.string.nowplaying_004), R.drawable.ic_timer),
-    AB_REPEAT("ab", "A-B tekrar", 0, "A-B"),
+    AB_REPEAT("ab", "A-B 循环", 0, "A-B"),
     EQUALIZER("equalizer", Tx.s(R.string.musiccontr_002), R.drawable.ic_tune),
     MUTE("mute", Tx.s(R.string.settings_040), R.drawable.ic_volume_off),
     SCREENSHOT("screenshot", Tx.s(R.string.settings_027), R.drawable.ic_camera),

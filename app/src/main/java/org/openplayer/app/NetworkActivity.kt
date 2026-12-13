@@ -305,7 +305,7 @@ class NetworkActivity : AppCompatActivity() {
             when (which) {
                 0 -> showServerDialog(s)
                 1 -> PanelBuilder(this)
-                    .setMessage("“${s.name.ifBlank { s.host }}” silinsin mi?")
+                    .setMessage("“${s.name.ifBlank { s.host }}” 要删除吗？")
                     .setPositiveButton(Tx.s(R.string.mainactivi_007)) { _, _ ->
                         NetworkStore.delete(this, s.id)
                         showServers()
@@ -340,7 +340,7 @@ class NetworkActivity : AppCompatActivity() {
         val user = field(Tx.s(R.string.networkact_010), existing?.user.orEmpty())
         val pass = field(Tx.s(R.string.networkact_016), existing?.pass.orEmpty(), password = true)
         val secure = CheckBox(this).apply {
-            text = "HTTPS kullan"
+            text = "使用 HTTPS"
             isChecked = existing?.secure ?: false
             setTextColor(Color.WHITE)
         }

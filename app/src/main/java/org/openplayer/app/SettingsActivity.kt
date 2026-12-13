@@ -249,7 +249,7 @@ class SettingsActivity : AppCompatActivity() {
         toggle(Tx.s(R.string.settingsac_073), null, s.doubleBackToExit) { s.doubleBackToExit = it }
         toggle(Tx.s(R.string.settingsac_277), Tx.s(R.string.settingsac_074), s.skipSilence) { s.skipSilence = it }
         val intro = listOf(30, 60, 85, 90, 120, 180)
-        choice(Tx.s(R.string.settingsac_076), Tx.s(R.string.settingsac_075, s.skipIntroSec), intro.map { "$it sn" }, intro.indexOf(s.skipIntroSec)) {
+        choice(Tx.s(R.string.settingsac_076), Tx.s(R.string.settingsac_075, s.skipIntroSec), intro.map { "$it 秒" }, intro.indexOf(s.skipIntroSec)) {
             s.skipIntroSec = intro[it]
         }
         val edges = listOf(0, 12, 24, 36, 48)
@@ -273,7 +273,7 @@ class SettingsActivity : AppCompatActivity() {
         toggle(Tx.s(R.string.settingsac_094), null, s.showPrevNext) { s.showPrevNext = it }
         toggle(Tx.s(R.string.settingsac_096), Tx.s(R.string.settingsac_095), s.showSeekButtons) { s.showSeekButtons = it }
         val steps = listOf(5, 10, 15, 20, 30, 60)
-        choice(Tx.s(R.string.settingsac_097), "${s.seekButtonSec} sn", steps.map { "$it sn" }, steps.indexOf(s.seekButtonSec)) {
+        choice(Tx.s(R.string.settingsac_097), "${s.seekButtonSec} 秒", steps.map { "$it 秒" }, steps.indexOf(s.seekButtonSec)) {
             s.seekButtonSec = steps[it]
         }
         section(Tx.s(R.string.settingsac_098))
@@ -299,7 +299,7 @@ class SettingsActivity : AppCompatActivity() {
             s.orientation = OrientationMode.entries[it]
         }
         val timeouts = listOf(2, 3, 4, 5, 8, 10)
-        choice(Tx.s(R.string.settingsac_108), "${s.controlsTimeoutSec} sn", timeouts.map { "$it sn" }, timeouts.indexOf(s.controlsTimeoutSec)) {
+        choice(Tx.s(R.string.settingsac_108), "${s.controlsTimeoutSec} 秒", timeouts.map { "$it 秒" }, timeouts.indexOf(s.controlsTimeoutSec)) {
             s.controlsTimeoutSec = timeouts[it]
         }
     }
@@ -328,7 +328,7 @@ class SettingsActivity : AppCompatActivity() {
         toggle(Tx.s(R.string.settingsac_118), Tx.s(R.string.settingsac_117), s.exactSeekOnRelease) { s.exactSeekOnRelease = it }
         toggle(Tx.s(R.string.settingsac_119), null, s.horizontalSeekEnabled) { s.horizontalSeekEnabled = it }
         val swipeOptions = listOf(30, 60, 90, 120, 180, 300)
-        choice(Tx.s(R.string.settingsac_120), "${s.swipeSeekSec} sn", swipeOptions.map { "$it sn" }, swipeOptions.indexOf(s.swipeSeekSec)) {
+        choice(Tx.s(R.string.settingsac_120), "${s.swipeSeekSec} 秒", swipeOptions.map { "$it 秒" }, swipeOptions.indexOf(s.swipeSeekSec)) {
             s.swipeSeekSec = swipeOptions[it]
         }
         section(Tx.s(R.string.settingsac_050))
@@ -339,7 +339,7 @@ class SettingsActivity : AppCompatActivity() {
             s.doubleTapAction = DoubleTapAction.entries[it]
         }
         val tapOptions = listOf(5, 10, 15, 20, 30)
-        choice(Tx.s(R.string.settingsac_123), "${s.doubleTapSeekSec} sn", tapOptions.map { "$it sn" }, tapOptions.indexOf(s.doubleTapSeekSec)) {
+        choice(Tx.s(R.string.settingsac_123), "${s.doubleTapSeekSec} 秒", tapOptions.map { "$it 秒" }, tapOptions.indexOf(s.doubleTapSeekSec)) {
             s.doubleTapSeekSec = tapOptions[it]
         }
         section(Tx.s(R.string.settingsac_124))
@@ -470,7 +470,7 @@ class SettingsActivity : AppCompatActivity() {
                 action("Google Gemini", Tx.s(R.string.settingsac_183)) { preset("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-3.8-flash") }
                 action(Tx.s(R.string.settingsac_185), Tx.s(R.string.settingsac_184)) { preset("http://192.168.1.10:11434/v1", "llama3.1") }
                 section(Tx.s(R.string.settingsac_186))
-                text(Tx.s(R.string.listpanel_021), s.trApiUrl.ifEmpty { Tx.s(R.string.settingsac_287) }, "https://api.ornek.com/v1") { s.trApiUrl = it }
+                text(Tx.s(R.string.listpanel_021), s.trApiUrl.ifEmpty { Tx.s(R.string.settingsac_287) }, "https://api.example.com/v1") { s.trApiUrl = it }
                 text(Tx.s(R.string.settingsac_188), if (s.trApiKey.isEmpty()) Tx.s(R.string.settingsac_287) else "••••••••", Tx.s(R.string.settingsac_187), password = true) { s.trApiKey = it }
                 text("Model", s.trModel.ifEmpty { Tx.s(R.string.settingsac_287) }, Tx.s(R.string.settingsac_189)) { s.trModel = it }
                 action(Tx.s(R.string.settingsac_290), Tx.s(R.string.settingsac_190)) { pickModel() }

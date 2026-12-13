@@ -35,7 +35,7 @@ object MusicController {
     }
 
     private val deck = MusicDeck<MusicTrack>(
-        engine = { MpvEngines.get(appCtx ?: error("MusicController bağlanmadı")) },
+        engine = { MpvEngines.get(appCtx ?: error("MusicController 未连接")) },
         entryOf = { t -> DeckEntry(t.id.toString(), t.uri.toString(), t.clipStartMs, t.clipEndMs, t.durationMs) },
     ).apply {
         onTrackChanged = { trackChanged() }

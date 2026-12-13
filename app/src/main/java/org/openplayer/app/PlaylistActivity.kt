@@ -249,7 +249,7 @@ class PlaylistActivity : AppCompatActivity() {
 
     private fun smartSub(id: String) = when (id) {
         SMART_VPLAYED -> Tx.s(R.string.playlistac_010)
-        SMART_VADDED -> "En yeni 100 video"
+        SMART_VADDED -> "最新 100 个视频"
         SMART_UNPLAYED -> Tx.s(R.string.playlistac_011)
         SMART_LARGE -> Tx.s(R.string.playlistac_012)
         else -> Tx.s(R.string.playlistac_013)
@@ -328,7 +328,7 @@ class PlaylistActivity : AppCompatActivity() {
         }
         if (loaded) {
             val size = videos.values.sumOf { it.sizeBytes }
-            body.addView(row(R.drawable.ic_view_list, Tx.s(R.string.mainactivi_009), "${videos.size} video • ${humanSize(size)}", {}))
+            body.addView(row(R.drawable.ic_view_list, Tx.s(R.string.mainactivi_009), "${videos.size} 个视频 • ${humanSize(size)}", {}))
         } else {
             body.addView(row(R.drawable.ic_view_list, Tx.s(R.string.mainactivi_009), Tx.s(R.string.networkact_003), {}))
         }

@@ -303,7 +303,7 @@ class LocalStreamProxy(maxConnections: Int = DEFAULT_MAX_CONNECTIONS) : Closeabl
                 remaining -= read
             }
             if (length >= 0 && remaining > 0) {
-                if (!aborted.get()) onSourceError?.invoke(IOException("Kaynak beklenenden erken bitti"))
+                if (!aborted.get()) onSourceError?.invoke(IOException("数据源提前结束"))
                 reset()
             }
         }

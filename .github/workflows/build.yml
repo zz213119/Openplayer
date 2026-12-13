@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: 'Sürüm etiketi (örn. v1.0.0-beta2). Boş bırakırsan sadece derler.'
+        description: '版本标签（例如 v1.0.0-beta2）。留空则只编译。'
         required: false
         default: ''
 

@@ -176,7 +176,7 @@ object MpvEngines {
     @Synchronized
     fun get(context: Context): MpvEngine {
         current?.takeIf { !it.isReleased }?.let { return it }
-        val make = factory ?: error("mpv motoru henüz bağlanmadı")
+        val make = factory ?: error("mpv 引擎尚未连接")
         return make(context.applicationContext).also { current = it }
     }
 }

@@ -59,7 +59,7 @@ object BugReport {
     fun build(c: Context): String {
         val app = c.applicationContext
         val sb = StringBuilder()
-        sb.append("=== OpenPlayer hata raporu ===\n")
+        sb.append("=== OpenPlayer 错误报告 ===\n")
         sb.append(Tx.s(R.string.bugreport_014)).append(stamp()).append('\n')
         val pi = runCatching { app.packageManager.getPackageInfo(app.packageName, 0) }.getOrNull()
         sb.append(Tx.s(R.string.bugreport_002)).append(pi?.versionName ?: "?")
@@ -89,9 +89,9 @@ object BugReport {
         sb.append(Tx.s(R.string.bugreport_007))
         sb.append(p.getString("last_translate", null) ?: Tx.s(R.string.bugreport_008)).append('\n')
 
-        sb.append("\n--- Son oynatma ---\n")
+        sb.append("\n--- 最近一次播放 ---\n")
         val live = PlaybackStats.lastReport
-        sb.append(if (live.isNotEmpty()) live else (p.getString("last_playback", null) ?: "(henüz video oynatılmadı)")).append('\n')
+        sb.append(if (live.isNotEmpty()) live else (p.getString("last_playback", null) ?: "(尚未播放过视频)")).append('\n')
 
         sb.append(Tx.s(R.string.bugreport_009))
         sb.append(p.getString("last_crash", null) ?: Tx.s(R.string.bugreport_010)).append('\n')

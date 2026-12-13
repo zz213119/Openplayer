@@ -1,23 +1,23 @@
-# Güvenlik Politikası
+# 安全政策
 
-## Açık bildirme
-Güvenlik açığı bulursanız lütfen herkese açık issue **açmayın**. Depodaki
-**Security → Report a vulnerability** (özel güvenlik bildirimi) bölümünü kullanın.
+## 报告漏洞
+如果你发现安全漏洞，请**不要**公开提交 issue。请使用仓库中的
+**Security → Report a vulnerability**（私密安全报告）。
 
-## Tehdit modeli ve alınan önlemler
-- **Dışarıdan gelen adresler**: Oynatıcı başka uygulamalardan gelen VIEW niyetlerini kabul eder. Şema beyaz listesi
-  (content, file, http(s), rtsp, smb, ftp), uygulamanın kendi özel dosyalarını okumayı engelleme, öğe/uzunluk sınırı uygulanır.
-- **Altyazı dosyaları (yerel/uzak)**: 5 MB sınır, en fazla 50.000 satır, satır başına 2.000 karakter; güvenli dosya adları;
-  indirilen dosya sayısı sınırlı. Altyazılar yalnızca metin olarak işlenir (kod çalıştırılmaz).
-- **OpenSubtitles**: İndirme bağlantısı yalnızca https, yönlendirme yok, boyut sınırlı.
-- **Parolalar/API anahtarları**: Android Keystore (AES-GCM) ile şifrelenir; yedeğe (backup) dahil edilmez.
-- **Kimlik bilgisi sızıntısı**: Kayıtlı sunucu bilgileri yalnızca host+port+şema birebir eşleşirse gönderilir; farklı sunucuya
-  yönlendirmede Authorization başlığı düşürülür (OkHttp); https→http yönlendirme izlenmez.
-- **Medya oturumu**: Yalnızca kendi uygulamamız ve sistem (güvenilir) denetleyiciler bağlanabilir.
-- **CI/CD**: İş akışı varsayılan salt okunur; yazma yetkisi yalnızca release işinde. Bağımlılıklar Dependabot ile izlenir.
+## 威胁模型与防护措施
+- **外部传入的地址**：播放器接受其他应用发来的 VIEW 意图。实施协议白名单
+  （content、file、http(s)、rtsp、smb、ftp），阻止读取应用自身的私有文件，并限制条目数和长度。
+- **字幕文件（本地/远程）**：上限 5 MB、最多 50,000 行、每行 2,000 字符；使用安全文件名；
+  下载文件数量受限。字幕仅作为文本处理（不会执行代码）。
+- **OpenSubtitles**：下载链接仅限 https，不跟随重定向，限制大小。
+- **密码/API 密钥**：使用 Android Keystore（AES-GCM）加密；不包含在备份中。
+- **凭据泄露**：保存的服务器凭据仅在主机、端口、协议完全匹配时发送；重定向到其他服务器时
+  移除 Authorization 头（OkHttp）；不跟随 https→http 重定向。
+- **媒体会话**：仅本应用和系统（受信任）控制器可以连接。
+- **CI/CD**：工作流默认只读，仅 release 任务有写权限。依赖由 Dependabot 跟踪。
 
-## Bilinen ödünleşimler
-- `usesCleartextTraffic=true`: yerel ağdaki http/WebDAV/FTP akışları için gerekli; açık metin protokollerde ağdaki
-  saldırgan trafiği görebilir. Mümkünse https/SMB kullanın; uygulama bu durumda uyarı gösterir.
-- APK, herkese açık TEST anahtarıyla imzalıdır (güncellemelerin üst üste kurulması için). Mağaza dağıtımı için kendi anahtarınızı kullanın.
-- Yerel medya çözücüleri (FFmpeg/NextLib) hatalı biçimli dosyalara karşı güncel tutulmalıdır.
+## 已知取舍
+- `usesCleartextTraffic=true`：局域网 http/WebDAV/FTP 播放需要；明文协议下，网络中的攻击者
+  可能看到流量。尽量使用 https/SMB；应用在这种情况下会显示警告。
+- APK 使用公开的**测试**密钥签名（以便覆盖更新）。上架应用商店请使用你自己的密钥。
+- 原生媒体解码器（FFmpeg/NextLib）需保持更新，以应对畸形文件。

@@ -1,21 +1,21 @@
 # 1.0.0-beta24
 
-GitHub kullanıcı adı değişti (avsessisozx → bengutamga). Ayarlar'daki proje bağlantısı ve lisans sayfası yeni adresi gösteriyor. Oynatma tarafında değişiklik yok; beta23'teki mpv motoru aynen duruyor.
+GitHub 用户名已更改（avsessisozx → bengutamga）。设置中的项目链接和许可证页面显示新地址。播放功能无变化，beta23 的 mpv 引擎保持不变。
 
 # 1.0.0-beta23
 
-Oynatma motoru baştan değişti: video ve müzik artık **mpv** (libmpv + FFmpeg) ile çalıyor. ExoPlayer ve VLC tamamen kaldırıldı. Derleme ve birim testleri geçti; gerçek cihazda 4K akıcılığı henüz denenmedi.
+播放引擎彻底更换：视频和音乐现在使用 **mpv**（libmpv + FFmpeg）。ExoPlayer 和 VLC 已完全移除。编译和单元测试通过；真机上的 4K 流畅度尚未测试。
 
-- **Yeni:** ASS/SSA altyazılar tam stiliyle gösterilir (libass). Gömülü altyazı çevirisi eklendi (yalnız MKV/WebM/MP4; resim altyazılar çevrilemez). Ses ayarlarına gece modu eklendi.
-- **Kaldırıldı:** "Akıcı değilse VLC'ye geç" ayarı ve VLC motoru.
-- **Değişen:** ASS altyazıda boyut/renk ayarı uygulanmaz. "/" italik işareti gömülü altyazıda çalışmaz.
-- **Değişen:** Ekolayzır, bas ve yankı artık yazılım filtresi; ses birebir aynı olmayabilir. Ses artırmada sınırlayıcı yok, çok yüksekte bozulabilir.
-- **Değişen:** Müzikte şarkılar arası boşluksuz geçiş yok. Eklenen harici ses dosyası, yeni video açılınca düşer.
-- Kaynak kodu: mpv ve FFmpeg GPL lisanslı; kaynak arşivleri bu sürümün dosyaları arasında (`OpenPlayer-native-sources.tar`).
+- **新增：** ASS/SSA 字幕按完整样式显示（libass）。新增内嵌字幕翻译（仅 MKV/WebM/MP4；图像字幕无法翻译）。音频设置新增夜间模式。
+- **移除：** “不流畅时切换到 VLC”设置和 VLC 引擎。
+- **变更：** ASS 字幕不应用大小/颜色设置。“/”斜体标记在内嵌字幕中无效。
+- **变更：** 均衡器、低音和混响改为软件滤镜，声音可能与之前不完全一致。音量增强没有限幅器，过高时可能失真。
+- **变更：** 音乐曲目间不再无缝衔接。添加的外部音频文件在打开新视频后失效。
+- 源代码：mpv 和 FFmpeg 采用 GPL 许可证；源码归档随本版本文件提供（`OpenPlayer-native-sources.tar`）。
 
 # 1.0.0-beta22
 
-Ağır 4K videolarda yazılım çözücü takılmasına karşı ölçüm ve otomatik geçiş eklendi. Birim testleri ve derleme CI'da geçti; gerçek cihazda (Galaxy Tab A9+) his sende.
+针对重型 4K 视频的软件解码卡顿，新增了检测和自动切换。单元测试和编译在 CI 通过；真机（Galaxy Tab A9+）体验有待你确认。
 
-- **Akıcı değilse VLC'ye geç** (Ayarlar → Video, varsayılan açık): yerel bir videoda yazılım (FFmpeg) çözücüsüyle kareler birkaç saniye boyunca sürekli atlanıyorsa, oynatma aynı konumdan VLC motorunda devam eder. Oynatma motoru "yalnız yerleşik" seçiliyse devreye girmez.
-- **Hata raporuna "Son oynatma" bölümü:** video biçimi (çözünürlük, kodek, bit derinliği, kare hızı, bit hızı), çalışan çözücü, çizilen/atlanan kare sayıları. Takılmayı ekran görüntüsü yerine rapordan teşhis edebilmek için.
+- **不流畅时切换到 VLC**（设置 → 视频，默认开启）：本地视频用软件（FFmpeg）解码时，如果连续数秒持续丢帧，则从同一位置改用 VLC 引擎播放。播放引擎选择“仅内置”时不生效。
+- **错误报告新增“最近一次播放”部分：** 视频格式（分辨率、编码、位深、帧率、码率）、当前解码器、渲染/丢弃帧数，便于直接从报告诊断卡顿。

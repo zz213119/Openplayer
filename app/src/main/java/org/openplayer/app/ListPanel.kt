@@ -49,9 +49,9 @@ private fun Context.chipRows(chips: List<Chip>, perRow: Int): LinearLayout =
     }
 
 private fun directionLabels(k: SortKey): Pair<String, String> = when (k) {
-    SortKey.DATE, SortKey.LAST_PLAYED -> "En eski" to "En yeni"
+    SortKey.DATE, SortKey.LAST_PLAYED -> "最早" to "最新"
     SortKey.TITLE, SortKey.PATH, SortKey.EXTENSION -> "A → Z" to "Z → A"
-    SortKey.DURATION -> Tx.s(R.string.listpanel_001) to "En uzun"
+    SortKey.DURATION -> Tx.s(R.string.listpanel_001) to "最长"
     SortKey.SIZE -> Tx.s(R.string.listpanel_003) to Tx.s(R.string.listpanel_002)
     SortKey.RESOLUTION -> Tx.s(R.string.listpanel_005) to Tx.s(R.string.listpanel_004)
     SortKey.STATUS -> Tx.s(R.string.listpanel_007) to Tx.s(R.string.listpanel_006)

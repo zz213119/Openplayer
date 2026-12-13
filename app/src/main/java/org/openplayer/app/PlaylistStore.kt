@@ -125,7 +125,7 @@ object PlaylistStore {
 fun android.app.Activity.showAddToPlaylist(kind: String, uris: List<String>, onDone: () -> Unit = {}) {
     val lists = PlaylistStore.lists(this, kind)
     val labels = ArrayList<String>()
-    labels += "＋  Yeni liste…"
+    labels += "＋  新建列表…"
     lists.forEach { labels += "${it.name}  (${it.items.size})" }
     PanelBuilder(this)
         .setTitle(Tx.s(R.string.mainactivi_067))
