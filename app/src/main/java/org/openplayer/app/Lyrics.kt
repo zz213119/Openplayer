@@ -45,7 +45,7 @@ object Lyrics {
 
     private fun decode(bytes: ByteArray): String {
         val utf8 = String(bytes, Charsets.UTF_8)
-        return if (utf8.contains('\uFFFD')) String(bytes, charset("windows-1254")) else utf8.removePrefix("\uFEFF")
+        return if (utf8.contains('\uFFFD')) String(bytes, charset("GB18030")) else utf8.removePrefix("\uFEFF")
     }
 
     /** Söz satırlarını döndürür; zamansız metinde tüm satırların zamanı -1 olur. Bulunamazsa null. */

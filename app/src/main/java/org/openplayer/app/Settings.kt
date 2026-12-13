@@ -545,11 +545,11 @@ class AppSettings private constructor(context: Context) {
 
     /** Otomatik algılama UTF-8 çıkmazsa kullanılacak küme. */
     var subtitleFallbackCharset: String
-        get() = prefs.getString("sub_fallback_charset", "windows-1254") ?: "windows-1254"
+        get() = prefs.getString("sub_fallback_charset", "GBK") ?: "GBK"
         set(v) = prefs.edit().putString("sub_fallback_charset", v).apply()
 
     var subtitleLanguages: String
-        get() = prefs.getString("sub_langs", "tr,en") ?: "tr,en"
+        get() = prefs.getString("sub_langs", "zh-cn,en") ?: "zh-cn,en"
         set(v) = prefs.edit().putString("sub_langs", v).apply()
 
     var autoEnableSubtitle: Boolean
@@ -575,7 +575,7 @@ class AppSettings private constructor(context: Context) {
         set(v) = prefs.edit().putString("tr_provider", v.id).apply()
 
     var trTarget: String
-        get() = prefs.getString("tr_target", "tr") ?: "tr"
+        get() = prefs.getString("tr_target", "zh") ?: "zh"
         set(v) = prefs.edit().putString("tr_target", v).apply()
 
     /** "auto" ya da kaynak dil kodu. */

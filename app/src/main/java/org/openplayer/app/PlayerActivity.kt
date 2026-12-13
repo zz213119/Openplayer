@@ -783,7 +783,8 @@ class PlayerActivity : AppCompatActivity() {
         val byLang = wanted.firstNotNullOfOrNull { lang ->
             subs.firstOrNull { t ->
                 val l = t.language?.lowercase() ?: ""
-                l.startsWith(lang) || (lang == "tr" && l.startsWith("tur"))
+                l.startsWith(lang.substringBefore('-')) || (lang == "tr" && l.startsWith("tur")) ||
+                    (lang.startsWith("zh") && (l.startsWith("chi") || l.startsWith("zho")))
             }
         }
         val pick = byLang

@@ -386,7 +386,7 @@ class SettingsActivity : AppCompatActivity() {
     private fun subtitlePage() {
         section(Tx.s(R.string.mainactivi_053))
         toggle(Tx.s(R.string.settingsac_152), Tx.s(R.string.settingsac_151), s.autoEnableSubtitle) { s.autoEnableSubtitle = it }
-        text(Tx.s(R.string.settingsac_153), s.subtitleLanguages, Tx.s(R.string.settingsac_149)) { s.subtitleLanguages = it.ifBlank { "tr,en" } }
+        text(Tx.s(R.string.settingsac_153), s.subtitleLanguages, Tx.s(R.string.settingsac_149)) { s.subtitleLanguages = it.ifBlank { "zh-cn,en" } }
         section(Tx.s(R.string.settingsac_098))
         val sizes = listOf(12, 14, 16, 18, 20, 22, 24, 28, 32, 36, 42, 48)
         choice(Tx.s(R.string.settingsac_154), "${s.subtitleSizeSp.toInt()}", sizes.map { "$it" }, sizes.indexOf(s.subtitleSizeSp.toInt())) {
@@ -429,7 +429,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         note(Tx.s(R.string.settingsac_166))
         section(Tx.s(R.string.playermenu_043))
-        val charsets = listOf("auto", "UTF-8", "windows-1254", "ISO-8859-9", "windows-1252", "windows-1250", "windows-1251")
+        val charsets = listOf("auto", "UTF-8", "GBK", "Big5", "windows-1254", "ISO-8859-9", "windows-1252", "windows-1250", "windows-1251")
         choice(Tx.s(R.string.playermenu_043), s.subtitleCharset, charsets, charsets.indexOf(s.subtitleCharset)) {
             s.subtitleCharset = charsets[it]
         }

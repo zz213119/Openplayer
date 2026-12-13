@@ -30,10 +30,11 @@ enum class TrProvider(val id: String, val label: String) {
 object TrLangs {
     class Lang(val code: String, val tr: String, val en: String) {
         /** Arayüz Türkçe ise Türkçe ad, değilse İngilizce ad. */
-        val name: String get() = if (java.util.Locale.getDefault().language == "tr") tr else en
+        val name: String get() = if (java.util.Locale.getDefault().language == "zh") tr else en
     }
 
     val all = listOf(
+        Lang("zh", Tx.s(R.string.subtitletr_010), "Chinese"),
         Lang("tr", Tx.s(R.string.subtitletr_002), "Turkish"),
         Lang("en", Tx.s(R.string.subtitletr_003), "English"),
         Lang("es", Tx.s(R.string.subtitletr_004), "Spanish"),
@@ -46,7 +47,6 @@ object TrLangs {
         Lang("fa", Tx.s(R.string.subtitletr_009), "Persian"),
         Lang("ja", "日语", "Japanese"),
         Lang("ko", "韩语", "Korean"),
-        Lang("zh", Tx.s(R.string.subtitletr_010), "Chinese"),
         Lang("nl", Tx.s(R.string.subtitletr_011), "Dutch"),
         Lang("pl", Tx.s(R.string.subtitletr_012), "Polish"),
         Lang("uk", "乌克兰语", "Ukrainian"),

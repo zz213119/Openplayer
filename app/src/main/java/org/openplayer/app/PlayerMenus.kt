@@ -33,7 +33,7 @@ class PlayerMenus(private val a: PlayerActivity) {
     }
 
     private fun trackLabel(t: MpvTrack, index: Int): String {
-        val lang = t.language?.let { Locale.forLanguageTag(it).getDisplayLanguage(Locale("tr")) }?.takeIf { it.isNotBlank() }
+        val lang = t.language?.let { Locale.forLanguageTag(it).getDisplayLanguage(Locale("zh")) }?.takeIf { it.isNotBlank() }
         val name = t.title ?: lang ?: Tx.s(R.string.cuesheet_001, index + 1)
         val details = buildList {
             if (t.title != null && lang != null) add(lang)
@@ -561,7 +561,7 @@ class PlayerMenus(private val a: PlayerActivity) {
             actions += { translateCues(external) }
         }
         embedded.forEachIndexed { i, t ->
-            val lang = t.language?.let { Locale.forLanguageTag(it).getDisplayLanguage(Locale("tr")) }?.takeIf { it.isNotBlank() }
+            val lang = t.language?.let { Locale.forLanguageTag(it).getDisplayLanguage(Locale("zh")) }?.takeIf { it.isNotBlank() }
             val name = listOfNotNull(t.title, lang).distinct().joinToString(" · ").ifBlank { Tx.s(R.string.cuesheet_001, i + 1) }
             val codec = t.codec?.uppercase().orEmpty()
             labels += if (t.isImage) Tx.s(R.string.subtitle_embedded_image_label, name, codec) else "$name ($codec)"
